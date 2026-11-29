@@ -98,7 +98,7 @@
         </div>
       </div>
       <div class="mkt-vid">
-        <video src="{{ 'instalacion-mekka.mp4' | asset_url }}" poster="{{ 'instalacion-mekka-poster.jpg' | file_img_url: '720x' }}" autoplay muted loop playsinline preload="metadata" aria-label="Torniquete para gimnasio con lector facial Mekka instalado en un gimnasio real"></video>
+        <video src="{{ 'instalacion-mekka.mp4' | asset_url }}#t=8.3" poster="{{ 'instalacion-mekka-poster.jpg' | file_img_url: '720x' }}" autoplay muted loop playsinline preload="metadata" aria-label="Torniquete para gimnasio con lector facial Mekka instalado en un gimnasio real"></video>
       </div>
     </section>
     <div class="mkt-trust">
@@ -135,7 +135,7 @@
           {%- if p != blank -%}
             {%- assign items = p.description | split: '<li>' -%}
             <article class="mkt-kit mk-glass">
-              <figure>{%- if p.featured_media -%}{{ p.featured_media | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(max-width: 980px) 100vw, 45vw', alt: 'Kit de torniquete para gimnasio ' | append: p.title }}{%- endif -%}</figure>
+              <figure>{%- if p.featured_media -%}{{ p.featured_media | image_url: width: 900 | image_tag: loading: 'eager', sizes: '(max-width: 980px) 100vw, 45vw', alt: 'Kit de torniquete para gimnasio ' | append: p.title }}{%- endif -%}</figure>
               <div class="b">
                 <h3>{{ p.title }}</h3>
                 {%- if items.size > 1 -%}<ul class="mkt-inc">{%- for it in items offset: 1 -%}<li>{{ ok }}{{ it | split: '</li>' | first | strip_html | strip }}</li>{%- endfor -%}</ul>{%- endif -%}
