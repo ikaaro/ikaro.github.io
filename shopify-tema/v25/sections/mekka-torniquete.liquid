@@ -1,0 +1,247 @@
+{%- comment -%} Página SEO: torniquete para gimnasio. {%- endcomment -%}
+{%- render 'mekka-base' -%}
+{%- liquid
+  assign wa = section.settings.whatsapp | remove: ' ' | remove: '+' | remove: '-'
+  assign wa_msg = 'Hola, quiero cotizar un torniquete para mi gimnasio' | url_encode
+  assign wa_url = 'https://wa.me/' | append: wa | append: '?text=' | append: wa_msg
+  assign k1 = all_products['paquete-sencillo']
+  assign k2 = all_products['paquete-medio']
+  assign sw = all_products['software-mekka-lanzamiento']
+  assign sw_full = all_products['software-mekka-fitness-control']
+  assign hue = all_products['lector-de-huella']
+  assign fac = all_products['lector-de-reconocimiento-facial']
+-%}
+<style>
+  #mkt-{{ section.id }} .mkt-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,64px);align-items:center;padding-top:clamp(28px,5vw,72px)}
+  #mkt-{{ section.id }} h1{font-family:var(--mk-f-title);font-weight:500;font-size:clamp(40px,5.6vw,72px);line-height:1;letter-spacing:-.035em;color:#fff;margin:14px 0 18px}
+  #mkt-{{ section.id }} .mkt-lead{font-size:clamp(17px,1.6vw,20px);line-height:1.5;color:var(--mk-muted);max-width:560px;margin:0}
+  #mkt-{{ section.id }} .mkt-acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+  #mkt-{{ section.id }} .mkt-vid{position:relative;border-radius:var(--mk-r-xl);overflow:hidden;aspect-ratio:9/12;background:#111}
+  #mkt-{{ section.id }} .mkt-vid video{width:100%;height:100%;object-fit:cover;display:block}
+  #mkt-{{ section.id }} .mkt-trust{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(28px,4vw,48px)}
+  #mkt-{{ section.id }} .mkt-trust span{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font-size:14px;color:#ececec}
+  #mkt-{{ section.id }} .mkt-trust svg{width:16px;height:16px;color:var(--mk-sage)}
+  #mkt-{{ section.id }} .mkt-h2{margin-bottom:28px}
+  #mkt-{{ section.id }} .mkt-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  #mkt-{{ section.id }} .mkt-card{border-radius:var(--mk-r-lg);padding:24px;display:flex;flex-direction:column;gap:10px}
+  #mkt-{{ section.id }} .mkt-card h3{margin:0;font-family:var(--mk-f-title);font-weight:500;font-size:21px;color:#fff;letter-spacing:-.01em}
+  #mkt-{{ section.id }} .mkt-card p{margin:0;font-size:15.5px;line-height:1.55;color:var(--mk-muted)}
+  #mkt-{{ section.id }} .mkt-ic{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+  #mkt-{{ section.id }} .mkt-ic svg{width:21px;height:21px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  #mkt-{{ section.id }} .mkt-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+  #mkt-{{ section.id }} .mkt-steps li{border-radius:var(--mk-r-lg);padding:24px;display:flex;flex-direction:column;gap:12px;counter-increment:s}
+  #mkt-{{ section.id }} .mkt-steps li:before{content:counter(s);width:40px;height:40px;border-radius:50%;background:#F5F5F5;color:#0a0a0a;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:var(--mk-f-title)}
+  #mkt-{{ section.id }} .mkt-steps b{color:#fff;font-weight:600;font-size:17px}
+  #mkt-{{ section.id }} .mkt-steps span{color:var(--mk-muted);font-size:15px;line-height:1.5}
+  #mkt-{{ section.id }} .mkt-kits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  #mkt-{{ section.id }} .mkt-kit{border-radius:var(--mk-r-xl);padding:16px;display:flex;flex-direction:column;gap:18px}
+  #mkt-{{ section.id }} .mkt-kit figure{margin:0;aspect-ratio:1/1;border-radius:22px;background:#EEEDE8;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  #mkt-{{ section.id }} .mkt-kit figure img{width:92%;height:92%;object-fit:contain}
+  #mkt-{{ section.id }} .mkt-kit .b{padding:0 8px 8px;display:flex;flex-direction:column;gap:14px}
+  #mkt-{{ section.id }} .mkt-kit h3{margin:0;font-family:var(--mk-f-title);font-weight:500;font-size:28px;color:#fff;letter-spacing:-.02em}
+  #mkt-{{ section.id }} .mkt-inc{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:15px;color:#e6e6e6}
+  #mkt-{{ section.id }} .mkt-inc li{display:flex;gap:10px;align-items:flex-start}
+  #mkt-{{ section.id }} .mkt-inc svg{flex:none;width:18px;height:18px;margin-top:1px;color:var(--mk-sage)}
+  #mkt-{{ section.id }} .mkt-price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  #mkt-{{ section.id }} .mkt-price b{font-family:var(--mk-f-title);font-weight:500;font-size:36px;color:#fff;font-variant-numeric:tabular-nums}
+  #mkt-{{ section.id }} .mkt-price s{color:var(--mk-muted)}
+  #mkt-{{ section.id }} .mkt-price small{width:100%;color:var(--mk-muted);font-size:13px}
+  #mkt-{{ section.id }} .mkt-sw{margin-top:16px;border-radius:var(--mk-r-lg);padding:22px 26px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  #mkt-{{ section.id }} .mkt-sw b{color:#fff}
+  #mkt-{{ section.id }} table{width:100%;border-collapse:separate;border-spacing:0;font-size:15.5px;border-radius:var(--mk-r-lg);overflow:hidden}
+  #mkt-{{ section.id }} th,#mkt-{{ section.id }} td{padding:16px 18px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08);color:#e6e6e6;vertical-align:top}
+  #mkt-{{ section.id }} thead th{color:#fff;font-family:var(--mk-f-title);font-weight:500;font-size:18px;background:rgba(255,255,255,.06)}
+  #mkt-{{ section.id }} tbody th{color:var(--mk-muted);font-weight:500;width:30%}
+  #mkt-{{ section.id }} .mkt-zone{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+  #mkt-{{ section.id }} .mkt-quote{border-radius:var(--mk-r-xl);padding:clamp(24px,4vw,44px);display:flex;flex-direction:column;gap:20px}
+  #mkt-{{ section.id }} .mkt-quote blockquote{margin:0;font-family:var(--mk-f-title);font-weight:400;font-size:clamp(22px,2.6vw,32px);line-height:1.3;letter-spacing:-.015em;color:#fff}
+  #mkt-{{ section.id }} .mkt-quote cite{font-style:normal;color:var(--mk-muted);font-size:15px}
+  #mkt-{{ section.id }} .mkt-quote cite b{color:#fff;font-weight:600}
+  #mkt-{{ section.id }} .mkt-stars{display:flex;gap:4px}
+  #mkt-{{ section.id }} .mkt-stars svg{width:20px;height:20px}
+  #mkt-{{ section.id }} .mkt-faq{display:flex;flex-direction:column;gap:10px}
+  #mkt-{{ section.id }} .mkt-faq details{border-radius:var(--mk-r-lg);padding:0 22px}
+  #mkt-{{ section.id }} .mkt-faq summary{list-style:none;cursor:pointer;padding:20px 0;display:flex;justify-content:space-between;gap:16px;font-weight:600;font-size:17px;color:#fff}
+  #mkt-{{ section.id }} .mkt-faq summary::-webkit-details-marker{display:none}
+  #mkt-{{ section.id }} .mkt-faq summary:after{content:"+";font-size:24px;line-height:1;color:var(--mk-muted);transition:transform 200ms ease}
+  #mkt-{{ section.id }} .mkt-faq details[open] summary:after{transform:rotate(45deg)}
+  #mkt-{{ section.id }} .mkt-faq p{margin:0 0 20px;color:var(--mk-muted);font-size:16px;line-height:1.55}
+  @media (max-width:980px){
+    #mkt-{{ section.id }} .mkt-hero,#mkt-{{ section.id }} .mkt-zone{grid-template-columns:minmax(0,1fr)}
+    #mkt-{{ section.id }} .mkt-grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+    #mkt-{{ section.id }} .mkt-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+    #mkt-{{ section.id }} .mkt-kits{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:600px){
+    #mkt-{{ section.id }} .mkt-grid3,#mkt-{{ section.id }} .mkt-steps{grid-template-columns:minmax(0,1fr)}
+    #mkt-{{ section.id }} .mkt-vid{aspect-ratio:4/5}
+    #mkt-{{ section.id }} th,#mkt-{{ section.id }} td{padding:12px;font-size:14px}
+  }
+</style>
+
+{%- capture ok -%}<svg class="mk-i" aria-hidden="true"><use href="#i-ok"/></svg>{%- endcapture -%}
+{%- capture arrow -%}<svg class="mk-i" aria-hidden="true"><use href="#i-arrow"/></svg>{%- endcapture -%}
+{%- capture wasvg -%}<svg class="mk-i" aria-hidden="true"><use href="#i-wa"/></svg>{%- endcapture -%}
+
+<div class="mk mk-pg" id="top">
+  <div class="mk-wrap" id="mkt-{{ section.id }}">
+    {%- render 'mekka-topbar' -%}
+
+    <section class="mkt-hero" aria-labelledby="mkt-h1">
+      <div>
+        <nav class="mk-crumb" aria-label="Ruta"><a href="{{ routes.root_url }}">Inicio</a> / <span>Torniquete para gimnasio</span></nav>
+        <h1 id="mkt-h1">Torniquete para gimnasio con control de acceso automático</h1>
+        <p class="mkt-lead">El que no está al día, no entra. Torniquete, lector facial o de huella y software de pago único, instalado en tu gym.</p>
+        <div class="mkt-acts">
+          <a class="mk-btn" href="{{ wa_url }}" target="_blank" rel="noopener">{{ wasvg }}Cotizar por WhatsApp</a>
+          <a class="mk-btn mk-btn--glass" href="#kits">Ver kits {{ arrow }}</a>
+        </div>
+      </div>
+      <div class="mkt-vid">
+        <video src="{{ 'instalacion-mekka.mp4' | asset_url }}" poster="{{ 'instalacion-mekka-poster.jpg' | file_img_url: '720x' }}" autoplay muted loop playsinline preload="metadata" aria-label="Torniquete para gimnasio con lector facial Mekka instalado en un gimnasio real"></video>
+      </div>
+    </section>
+    <div class="mkt-trust">
+      <span class="mk-glass">{{ ok }}Instalación incluida en los kits (CDMX y Edomex)</span>
+      <span class="mk-glass">{{ ok }}Licencia de por vida</span>
+      <span class="mk-glass">{{ ok }}Soporte por chat de por vida</span>
+      <span class="mk-glass">{{ ok }}Socios ilimitados</span>
+    </div>
+
+    <section class="mk-sec mk-sec--s" aria-labelledby="mkt-p">
+      <div class="mk-head mkt-h2"><span class="mk-label">El problema</span><h2 class="mk-h2" id="mkt-p">¿Te pasa esto en tu gimnasio?</h2></div>
+      <div class="mkt-grid3">
+        <div class="mkt-card mk-glass"><span class="mkt-ic"><svg viewBox="0 0 24 24"><path d="M15 12h6M18 9l3 3-3 3M3 4h9v16H3z"/></svg></span><h3>Socios que entran sin pagar</h3><p>Se cuelan, prestan su tarjeta o dicen «ya pagué». Al final del mes no cuadran las cuentas.</p></div>
+        <div class="mkt-card mk-glass"><span class="mkt-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><h3>Recepción saturada en horas pico</h3><p>Fila en la entrada, buscando nombres en la libreta mientras otros pasan.</p></div>
+        <div class="mkt-card mk-glass"><span class="mkt-ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.8-3 3.2-4.6 6-4.6s5.2 1.6 6 4.6M17 11a2.6 2.6 0 1 0 0-5.2M21 18c-.5-2-1.8-3.3-3.6-3.8"/></svg></span><h3>No sabes cuánta gente hay dentro</h3><p>Sin registro de entradas no sabes quién vino hoy ni quién dejó de venir.</p></div>
+      </div>
+    </section>
+
+    <section class="mk-sec mk-sec--s" aria-labelledby="mkt-c">
+      <div class="mk-head mkt-h2"><span class="mk-label">Cómo funciona</span><h2 class="mk-h2" id="mkt-c">Así funciona el torniquete con Mekka Fitness Control</h2></div>
+      <ol class="mkt-steps">
+        <li class="mk-glass"><b>Pone su cara o su huella</b><span>El socio llega al lector junto al torniquete.</span></li>
+        <li class="mk-glass"><b>Mekka revisa su pago</b><span>En un segundo sabe si su membresía está al día.</span></li>
+        <li class="mk-glass"><b>Abre o se queda cerrado</b><span>Si está al corriente, pasa. Si debe, no entra.</span></li>
+        <li class="mk-glass"><b>Lo recibe con su bienvenida</b><span>En pantalla ve su racha, su insignia y, si es su día, su felicitación de cumpleaños.</span></li>
+      </ol>
+    </section>
+
+    <section class="mk-sec mk-sec--s" id="kits" aria-labelledby="mkt-k">
+      <div class="mk-head mkt-h2"><span class="mk-label">Kits y precios</span><h2 class="mk-h2" id="mkt-k">Kits de torniquete para gimnasio con precio en pesos</h2></div>
+      <div class="mkt-kits">
+        {%- for k in (1..2) -%}
+          {%- if k == 1 -%}{%- assign p = k1 -%}{%- else -%}{%- assign p = k2 -%}{%- endif -%}
+          {%- if p != blank -%}
+            {%- assign items = p.description | split: '<li>' -%}
+            <article class="mkt-kit mk-glass">
+              <figure>{%- if p.featured_media -%}{{ p.featured_media | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(max-width: 980px) 100vw, 45vw', alt: 'Kit de torniquete para gimnasio ' | append: p.title }}{%- endif -%}</figure>
+              <div class="b">
+                <h3>{{ p.title }}</h3>
+                {%- if items.size > 1 -%}<ul class="mkt-inc">{%- for it in items offset: 1 -%}<li>{{ ok }}{{ it | split: '</li>' | first | strip_html | strip }}</li>{%- endfor -%}</ul>{%- endif -%}
+                <div class="mkt-price"><b>{{ p.price | money_without_trailing_zeros }}</b>{%- if p.compare_at_price > p.price -%}<s>{{ p.compare_at_price | money_without_trailing_zeros }}</s>{%- endif -%}<small>MXN · IVA incluido · Pago único, sin mensualidades</small></div>
+                <div class="mkt-acts" style="margin-top:0"><a class="mk-btn" href="{{ p.url }}">Comprar {{ arrow }}</a><a class="mk-btn mk-btn--glass" href="{{ wa_url }}" target="_blank" rel="noopener">{{ wasvg }}Preguntar</a></div>
+              </div>
+            </article>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+      {%- if sw != blank -%}
+      <div class="mkt-sw mk-glass">
+        <span>¿Ya tienes torniquete? <b>Solo el software: licencia de por vida {{ sw.price | money_without_trailing_zeros }} MXN</b>{%- if sw.compare_at_price > sw.price %} <s style="color:var(--mk-muted)">{{ sw.compare_at_price | money_without_trailing_zeros }}</s> · precio de lanzamiento{%- endif -%}. Funciona con lector facial o de huella.</span>
+        <a class="mk-btn mk-btn--glass" href="{{ sw.url }}">Ver software {{ arrow }}</a>
+      </div>
+      {%- endif -%}
+      <p style="margin:14px 4px 0;font-size:13px;color:var(--mk-muted)">Paga con Mercado Pago desde la tienda o por WhatsApp. Imágenes de referencia: los equipos pueden variar en modelo según disponibilidad.</p>
+    </section>
+
+    <section class="mk-sec mk-sec--s" aria-labelledby="mkt-t">
+      <div class="mk-head mkt-h2"><span class="mk-label">Tipos de acceso</span><h2 class="mk-h2" id="mkt-t">Lector facial o de huella: ¿cuál te conviene?</h2></div>
+      <div class="mk-glass" style="border-radius:var(--mk-r-lg);overflow:auto">
+        <table>
+          <thead><tr><th scope="col"></th><th scope="col">Lector facial</th><th scope="col">Lector de huella</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Rapidez</th><td>Muy rápido, sin tocar nada</td><td>Rápido</td></tr>
+            <tr><th scope="row">Precio</th><td>{% if fac %}{{ fac.price | money_without_trailing_zeros }}{% endif %}</td><td>{% if hue %}{{ hue.price | money_without_trailing_zeros }}{% endif %}</td></tr>
+            <tr><th scope="row">¿Se puede prestar?</th><td>No, entra con su cara</td><td>No, es su huella</td></tr>
+            <tr><th scope="row">Higiene</th><td>Sin contacto</td><td>Se toca el lector</td></tr>
+            <tr><th scope="row">Recomendado para</th><td>Gyms con mucho flujo en horas pico</td><td>Gyms que empiezan o con presupuesto ajustado</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mk-sec mk-sec--s" aria-labelledby="mkt-b">
+      <div class="mk-head mkt-h2"><span class="mk-label">Beneficios</span><h2 class="mk-h2" id="mkt-b">Qué ganas con un torniquete en tu gimnasio</h2></div>
+      <div class="mkt-grid3">
+        <div class="mkt-card mk-glass"><h3>Cero socios sin pagar</h3><p>Si su membresía venció, el torniquete no abre.</p></div>
+        <div class="mkt-card mk-glass"><h3>Menos trabajo en recepción</h3><p>Nadie revisa libretas: el acceso se valida solo.</p></div>
+        <div class="mkt-card mk-glass"><h3>Registro de cada entrada</h3><p>Ve quién entró y a qué hora, en la compu o desde tu celular.</p></div>
+        <div class="mkt-card mk-glass"><h3>Sin límite de socios</h3><p>Registra a todos los que quieras, sin costo extra.</p></div>
+        <div class="mkt-card mk-glass"><h3>Punto de venta incluido</h3><p>Cobra membresías y productos desde el mismo sistema.</p></div>
+        <div class="mkt-card mk-glass"><h3>Pago único</h3><p>Sin mensualidades. El software es tuyo de por vida.</p></div>
+      </div>
+    </section>
+
+    <section class="mk-sec mk-sec--s" aria-labelledby="mkt-z">
+      <div class="mk-head mkt-h2"><span class="mk-label">Instalación</span><h2 class="mk-h2" id="mkt-z">Instalación de torniquetes para gimnasio en CDMX y Estado de México</h2></div>
+      <div class="mkt-zone">
+        <div class="mkt-card mk-glass"><h3>CDMX y Estado de México</h3><p>Los kits incluyen la instalación en tu gimnasio: torniquete, lector y software configurados el mismo día.</p></div>
+        <div class="mkt-card mk-glass"><h3>Resto de México</h3><p>Te enviamos el equipo e instalamos el software de forma remota. Te acompañamos por chat en la configuración.</p></div>
+      </div>
+    </section>
+
+    <section class="mk-sec mk-sec--s" aria-labelledby="mkt-r">
+      <div class="mk-head mkt-h2"><span class="mk-label">Opiniones de clientes</span><h2 class="mk-h2" id="mkt-r">Gimnasios que ya usan Mekka</h2></div>
+      <figure class="mkt-quote mk-glass" style="margin:0">
+        <div class="mkt-stars" aria-hidden="true">{%- for i in (1..5) -%}<svg viewBox="0 0 24 24"><path d="M12 2.8l2.75 5.6 6.15.9-4.45 4.33 1.05 6.12L12 16.85l-5.5 2.9 1.05-6.12L3.1 9.3l6.15-.9z" fill="#F5F5F5"/></svg>{%- endfor -%}</div>
+        <blockquote>«La gestión es sencilla y me gusta mucho los detalles que les da a mis clientes, se sienten más apapachados».</blockquote>
+        <figcaption><cite><b>Roberto Castro</b> · Sportfitness Club, Iztapalapa</cite></figcaption>
+      </figure>
+    </section>
+
+    <section class="mk-sec mk-sec--s" aria-labelledby="mkt-f">
+      <div class="mk-head mkt-h2"><span class="mk-label">Preguntas frecuentes</span><h2 class="mk-h2" id="mkt-f">Preguntas sobre torniquetes para gimnasio</h2></div>
+      <div class="mkt-faq">
+        {%- for b in section.blocks -%}
+          <details class="mk-glass" {{ b.shopify_attributes }}><summary>{{ b.settings.q }}</summary><p>{{ b.settings.a }}</p></details>
+        {%- endfor -%}
+      </div>
+    </section>
+
+    <section class="mk-sec mk-sec--s" aria-labelledby="mkt-cta">
+      <div class="mk-cta mk-glass">
+        <div><span class="mk-label">Mekka Fitness Control</span><h2 id="mkt-cta">¿Listo para que solo entre quien paga?</h2><p>Cuéntanos de tu gimnasio y te decimos qué kit te conviene.</p></div>
+        <div class="mk-cta__acts"><a class="mk-btn" href="{{ wa_url }}" target="_blank" rel="noopener">{{ wasvg }}Cotizar por WhatsApp</a><a class="mk-btn mk-btn--glass" href="#kits">Ver kits</a></div>
+      </div>
+    </section>
+  </div>
+  {%- render 'mekka-pie' -%}
+</div>
+
+{%- capture faq_json -%}
+  [{%- for b in section.blocks -%}{"@type":"Question","name":{{ b.settings.q | json }},"acceptedAnswer":{"@type":"Answer","text":{{ b.settings.a | json }}}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]
+{%- endcapture -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "FAQPage", "mainEntity": {{ faq_json }} },
+    {%- for p in (1..2) -%}
+      {%- if p == 1 -%}{%- assign x = k1 -%}{%- else -%}{%- assign x = k2 -%}{%- endif -%}
+      {%- if x != blank -%}
+    { "@type": "Product", "name": {{ x.title | prepend: 'Kit de torniquete para gimnasio · ' | json }}, "image": {{ x.featured_media | image_url: width: 1200 | prepend: 'https:' | json }}, "description": {{ x.description | strip_html | truncate: 300 | json }}, "brand": { "@type": "Brand", "name": "Mekka" }, "offers": { "@type": "Offer", "priceCurrency": "MXN", "price": {{ x.price | divided_by: 100.0 | json }}, "availability": "https://schema.org/InStock", "url": {{ shop.url | append: x.url | json }} } },
+      {%- endif -%}
+    {%- endfor -%}
+    { "@type": "LocalBusiness", "name": "Mekka Fitness Control", "url": {{ shop.url | json }}, "telephone": "+52 55 3341 6240", "image": {{ 'mekka-icon-512.png' | asset_url | prepend: 'https:' | json }}, "areaServed": [ { "@type": "City", "name": "Ciudad de México" }, { "@type": "State", "name": "Estado de México" } ], "priceRange": "$$" }
+  ]
+}
+</script>
+
+{% schema %}
+{
+  "name": "Mekka torniquete SEO",
+  "settings": [ { "type": "text", "id": "whatsapp", "label": "WhatsApp", "default": "525533416240" } ],
+  "blocks": [ { "type": "faq", "name": "Pregunta", "settings": [ { "type": "text", "id": "q", "label": "Pregunta" }, { "type": "textarea", "id": "a", "label": "Respuesta" } ] } ]
+}
+{% endschema %}

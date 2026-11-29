@@ -1,0 +1,20 @@
+{%- comment -%} Footer shared by Mekka pages, blog and articles. {%- endcomment -%}
+<footer class="mk-foot mk-wrap" aria-label="Pie de página">
+  <div class="mk-foot__card mk-glass">
+    <div class="mk-foot__row">
+      <div class="mk-foot__brand">
+        <a class="mk-logo" href="{{ routes.root_url }}" aria-label="Mekka, inicio"><span style="width:42px"><svg class="mk-masc" viewBox="0 0 100 76.9" aria-hidden="true"><use href="#m-body"/><path class="e" d="M22.0 46.6 L30.95 37.6 L39.9 46.6"/><path class="e" d="M60.1 42.95 L69.05 42.95 L78.0 42.95"/></svg></span><img src="{{ 'mekka-wordmark.png' | asset_url }}" alt="" width="117" height="20" loading="lazy"></a>
+        <p>Software para gimnasio con control de acceso. Un solo pago, sin mensualidades.</p>
+        <ul><li>Pago único</li><li>Socios ilimitados</li><li>CDMX y Edomex</li></ul>
+      </div>
+      <nav class="mk-foot__cols" aria-label="Pie de página">
+        <div><h3>Comprar</h3><a href="{{ routes.root_url }}#precio">Precio</a><a href="{{ routes.root_url }}#paquete">Arma tu paquete</a><a href="{{ routes.all_products_collection_url }}">Productos</a><a href="/pages/torniquete-para-gimnasio">Torniquete para gimnasio</a></div>
+        <div><h3>Recursos</h3><a href="/pages/plantillas-gimnasio-excel">Plantillas gratis</a><a href="/pages/calculadora-costo-software-gimnasio">Calculadora</a><a href="/blogs/gimnasios">Blog</a></div>
+        <div><h3>Ayuda</h3><a href="{{ routes.root_url }}#faq">Preguntas</a><a href="/pages/software-para-gimnasio-sin-mensualidades">Sin mensualidades</a>{%- if shop.email != blank -%}<a href="mailto:{{ shop.email }}">Escríbenos</a>{%- endif -%}</div>
+        <div><h3>Legal</h3><a href="{{ shop.privacy_policy.url | default: '/policies/privacy-policy' }}">Aviso de privacidad</a><a href="{{ shop.terms_of_service.url | default: '/policies/terms-of-service' }}">Términos</a></div>
+      </nav>
+    </div>
+    <span class="mk-foot__name" aria-hidden="true"><img src="{{ 'mekka-wordmark.png' | asset_url }}" alt="" width="422" height="72" loading="lazy"></span>
+  </div>
+  <div class="mk-foot__legal"><span>© {{ "now" | date: "%Y" }} Mekka Fitness Control</span><a href="#top">Volver arriba ↑</a></div>
+</footer>
