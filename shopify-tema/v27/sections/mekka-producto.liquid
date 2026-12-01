@@ -282,9 +282,9 @@
       root.querySelector('[data-mkp-id]').value = o.value;
       document.querySelectorAll('[data-mkp-price]').forEach(function (e) { e.textContent = o.dataset.price; });
     });
-    var bar = document.querySelector('[data-mkp-bar]'), buy = root.querySelector('.mkp-buy');
+    var bar = document.querySelector('[data-mkp-bar]'), buy = root.querySelector('.mkp-buy button[name=add]');
     if (bar && buy && 'IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { bar.classList.toggle('is-off', es[0].isIntersecting); }, { threshold: 0.25 }).observe(buy);
+      new IntersectionObserver(function (es) { bar.classList.toggle('is-off', es[0].isIntersecting); }, { threshold: 0.6 }).observe(buy);
     }
   })();
 </script>
