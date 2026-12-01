@@ -488,9 +488,10 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
                   <g data-g-head>
                     <circle cx="0" cy="-334" r="21" fill="#CFCBC2"/>
                     <path d="M-21 -336 Q-21 -357 0 -357 Q21 -357 21 -336 Q12 -346 0 -345 Q-12 -346 -21 -336 Z" fill="#2E2F2C"/>
-                    <path data-g-ear d="M18 -338 Q24 -334 18 -328" fill="none" stroke="#BDB8AE" stroke-width="4" stroke-linecap="round" opacity="0"/>
+                    <path data-g-ear d="M18 -340 Q26 -334 18 -327" fill="none" stroke="#BDB8AE" stroke-width="5" stroke-linecap="round" opacity="0"/>
+                    <path data-g-nose d="M-20 -340 L-27 -330 L-20 -328" fill="#CFCBC2" opacity="0"/>
                   </g>
-                  <rect data-g-card x="-11" y="-7" width="22" height="14" rx="2.5" fill="#F2F1EC" stroke="#9AA58A" stroke-width="2" opacity="0"/>
+                  <rect data-g-card x="-16" y="-10" width="32" height="20" rx="3" fill="#F2F1EC" stroke="#9AA58A" stroke-width="2" opacity="0"/>
                 </g>
               </g>
             </g>
@@ -695,7 +696,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 
   /* the member: a solid figure walking toward the viewer */
   var q = function (s) { return guy.querySelector(s); };
-  var G = { legl: q('[data-g-legl]'), legr: q('[data-g-legr]'), shoel: q('[data-g-shoel]'), shoer: q('[data-g-shoer]'), arml: q('[data-g-arml]'), armr: q('[data-g-armr]'), head: q('[data-g-head]'), ear: q('[data-g-ear]'), card: q('[data-g-card]') };
+  var G = { legl: q('[data-g-legl]'), legr: q('[data-g-legr]'), shoel: q('[data-g-shoel]'), shoer: q('[data-g-shoer]'), arml: q('[data-g-arml]'), armr: q('[data-g-armr]'), head: q('[data-g-head]'), ear: q('[data-g-ear]'), nose: q('[data-g-nose]'), card: q('[data-g-card]') };
   var pose = { x: 262, sc: .9, op: 0, step: 0, reach: 0, look: 0, card: 0 };
   var CX = 262, FLOOR = 432, REACH = { x: 180, y: 224 };
   function draw() {
@@ -714,8 +715,8 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
     G.arml.setAttribute('x2', hx.toFixed(1));
     G.arml.setAttribute('y2', hy.toFixed(1));
     // head turns toward the facial reader (screen left)
-    G.head.setAttribute('transform', 'translate(' + (-5 * pose.look).toFixed(2) + ' 0) rotate(' + (-12 * pose.look).toFixed(2) + ' 0 -318)');
-    G.ear.setAttribute('opacity', (pose.look).toFixed(2));
+    G.head.setAttribute('transform', 'translate(' + (-9 * pose.look).toFixed(2) + ' 0) rotate(' + (-22 * pose.look).toFixed(2) + ' 0 -318)');
+    G.ear.setAttribute('opacity', (pose.look).toFixed(2)); G.nose.setAttribute('opacity', (pose.look).toFixed(2));
     G.card.setAttribute('transform', 'translate(' + hx.toFixed(1) + ' ' + (hy - 4).toFixed(1) + ') rotate(-18)');
     G.card.setAttribute('opacity', pose.card.toFixed(2));
   }
@@ -729,7 +730,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   var FINGER = led.innerHTML;
   var WAVES = '<rect x="-7" y="-4.5" width="8" height="9" rx="1.5"/><path d="M3 -3 Q5.5 0 3 3"/><path d="M5.5 -5.5 Q9.5 0 5.5 5.5"/>';
   var modes = [
-    { key: 'face', hint: 'Mira al lector', cap: 'Reconocimiento facial' },
+    { key: 'face', hint: 'Mira al lector', cap: 'Lector facial' },
     { key: 'finger', hint: 'Coloca tu huella', cap: 'Huella' },
     { key: 'card', hint: 'Acerca tu tarjeta', cap: 'Tarjeta' }
   ];
@@ -803,7 +804,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
     if (m.key === 'face') {
       // just turns to look at the reader above the turnstile
       await tween(450, function (e) { pose.look = e; draw(); });
-      var fy = FLOOR + (pose.sc - 1) * 46, hx = pose.x - 5, hy = fy - 334 * pose.sc;
+      var fy = FLOOR + (pose.sc - 1) * 46, hx = pose.x - 9, hy = fy - 334 * pose.sc;
       beam.setAttribute('d', 'M172 120 L' + (hx - 18) + ' ' + (hy - 20) + ' L' + (hx - 18) + ' ' + (hy + 20) + ' L172 152 Z');
       faceIco.setAttribute('stroke', '#C9D1BC');
       anim(beam, [{ opacity: 0 }, { opacity: .22 }, { opacity: 0 }], { duration: 900, easing: 'ease-in-out' });
