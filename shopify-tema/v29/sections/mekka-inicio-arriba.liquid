@@ -385,7 +385,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
       </div>
 
       <figure class="mk-hero__stage" data-in style="--d:2">
-        <div class="mk-scene mk-glass" data-ui role="img" aria-label="Animación: un socio llega al torniquete, pone su huella, la computadora de recepción lo reconoce, la mascota de Mekka le guiña y el torniquete gira para dejarlo pasar. Si la membresía está vencida, el torniquete no gira.">
+        <div class="mk-scene mk-glass" data-ui role="img" aria-label="Animación: los socios llegan al torniquete y se identifican por turnos con reconocimiento facial, huella o tarjeta; la computadora de recepción los reconoce, la mascota de Mekka le guiña y el torniquete gira para dejarlo pasar. Si la membresía está vencida, el torniquete no gira.">
           <svg class="mk-art" viewBox="0 0 640 470" aria-hidden="true" focusable="false">
             <defs>
               <linearGradient id="mkCol" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7F817C"/><stop offset=".08" stop-color="#DCDDD8"/><stop offset=".25" stop-color="#C0C2BC"/><stop offset=".65" stop-color="#AFB1AB"/><stop offset=".92" stop-color="#CDCEC9"/><stop offset="1" stop-color="#777974"/></linearGradient>
@@ -449,6 +449,18 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
             <rect x="176" y="212" width="5" height="34" rx="2" fill="url(#mkBarrel)"/>
             <rect x="178" y="215" width="13" height="13" rx="4" fill="url(#mkBarrel)" transform="rotate(45 181 220)"/>
 
+            <!-- facial reader on a mast above the turnstile -->
+            <rect x="146" y="158" width="7" height="56" rx="2" fill="url(#mkBarrel)"/>
+            <rect x="122" y="104" width="56" height="58" rx="9" fill="#141413" stroke="#3A3A37" stroke-width="1.5"/>
+            <circle cx="150" cy="111" r="2.4" fill="#2C2C2A" stroke="#55574F" stroke-width=".8"/>
+            <rect x="128" y="117" width="44" height="39" rx="5" fill="#050505"/>
+            <g id="mkFaceIco" fill="none" stroke="#6F7468" stroke-width="1.4" stroke-linecap="round" transform="translate(150 136.5)">
+              <path d="M-12 -7 V-12 H-7 M7 -12 H12 V-7 M12 7 V12 H7 M-7 12 H-12 V7"/>
+              <circle cx="0" cy="-2" r="4.5"/><path d="M-7 9 Q0 2 7 9"/>
+            </g>
+            <rect id="mkFaceLine" x="130" y="119" width="40" height="2" rx="1" fill="#9AA58A" opacity="0"/>
+            <path id="mkBeam" d="" fill="#9AA58A" opacity="0"/>
+
             <!-- arms that come toward the viewer -->
             <g id="mkArmsFront">
               <g data-arm><line x1="189" y1="226" x2="312" y2="226" stroke="#2A2B28" stroke-width="8.5" stroke-linecap="round"/><line x1="189" y1="226" x2="312" y2="226" stroke="#ABADA7" stroke-width="6.5" stroke-linecap="round"/><line x1="189" y1="224.6" x2="312" y2="224.6" stroke="#F4F4F0" stroke-width="1.6" stroke-linecap="round" opacity=".85"/></g>
@@ -473,8 +485,12 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
                   <path d="M-36 -296 Q-36 -304 -26 -304 H26 Q36 -304 36 -296 L33 -184 Q33 -176 25 -176 H-25 Q-33 -176 -33 -184 Z" fill="url(#mkShirt)"/>
                   <path d="M-12 -304 Q0 -294 12 -304" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="2"/>
                   <rect x="-8" y="-318" width="16" height="16" rx="5" fill="#BDB8AE"/>
-                  <circle cx="0" cy="-334" r="21" fill="#CFCBC2"/>
-                  <path d="M-21 -336 Q-21 -357 0 -357 Q21 -357 21 -336 Q12 -346 0 -345 Q-12 -346 -21 -336 Z" fill="#2E2F2C"/>
+                  <g data-g-head>
+                    <circle cx="0" cy="-334" r="21" fill="#CFCBC2"/>
+                    <path d="M-21 -336 Q-21 -357 0 -357 Q21 -357 21 -336 Q12 -346 0 -345 Q-12 -346 -21 -336 Z" fill="#2E2F2C"/>
+                    <path data-g-ear d="M18 -338 Q24 -334 18 -328" fill="none" stroke="#BDB8AE" stroke-width="4" stroke-linecap="round" opacity="0"/>
+                  </g>
+                  <rect data-g-card x="-11" y="-7" width="22" height="14" rx="2.5" fill="#F2F1EC" stroke="#9AA58A" stroke-width="2" opacity="0"/>
                 </g>
               </g>
             </g>
@@ -653,7 +669,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
 })();
 
-/* The access scene: a member walks up, puts a finger on the reader, the PC checks the membership, the mascot winks and the turnstile turns to let them through. */
+/* The access scene: a member walks up and checks in by face, finger or card (taking turns), the PC checks the membership, the mascot winks and the turnstile turns to let them through. */
 (function () {
   var scrs = Array.prototype.slice.call(document.querySelectorAll('[data-mk-scr]'));
   var front = document.getElementById('mkArmsFront'), back = document.getElementById('mkArmsBack');
@@ -679,8 +695,8 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 
   /* the member: a solid figure walking toward the viewer */
   var q = function (s) { return guy.querySelector(s); };
-  var G = { legl: q('[data-g-legl]'), legr: q('[data-g-legr]'), shoel: q('[data-g-shoel]'), shoer: q('[data-g-shoer]'), arml: q('[data-g-arml]'), armr: q('[data-g-armr]') };
-  var pose = { x: 262, sc: .9, op: 0, step: 0, reach: 0 };
+  var G = { legl: q('[data-g-legl]'), legr: q('[data-g-legr]'), shoel: q('[data-g-shoel]'), shoer: q('[data-g-shoer]'), arml: q('[data-g-arml]'), armr: q('[data-g-armr]'), head: q('[data-g-head]'), ear: q('[data-g-ear]'), card: q('[data-g-card]') };
+  var pose = { x: 262, sc: .9, op: 0, step: 0, reach: 0, look: 0, card: 0 };
   var CX = 262, FLOOR = 432, REACH = { x: 180, y: 224 };
   function draw() {
     var sw = Math.sin(pose.step), bob = Math.abs(sw) * 3;
@@ -694,8 +710,14 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
     // left arm (screen left) swings, or reaches for the reader
     var rx = (REACH.x - pose.x) / pose.sc, ry = (REACH.y - (fy - bob)) / pose.sc;
     var ax = -46 - sw * 6, ay = -176 + Math.abs(sw) * 4;
-    G.arml.setAttribute('x2', (ax + (rx - ax) * pose.reach).toFixed(1));
-    G.arml.setAttribute('y2', (ay + (ry - ay) * pose.reach).toFixed(1));
+    var hx = ax + (rx - ax) * pose.reach, hy = ay + (ry - ay) * pose.reach;
+    G.arml.setAttribute('x2', hx.toFixed(1));
+    G.arml.setAttribute('y2', hy.toFixed(1));
+    // head turns toward the facial reader (screen left)
+    G.head.setAttribute('transform', 'translate(' + (-5 * pose.look).toFixed(2) + ' 0) rotate(' + (-12 * pose.look).toFixed(2) + ' 0 -318)');
+    G.ear.setAttribute('opacity', (pose.look).toFixed(2));
+    G.card.setAttribute('transform', 'translate(' + hx.toFixed(1) + ' ' + (hy - 4).toFixed(1) + ') rotate(-18)');
+    G.card.setAttribute('opacity', pose.card.toFixed(2));
   }
   function layer(inFront) { var p = inFront ? guyFront : guyBack; if (guy.parentNode !== p) p.appendChild(guy); }
   layer(false); draw();
@@ -703,6 +725,14 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   var all = function (s) { var r = []; scrs.forEach(function (x) { r = r.concat(Array.prototype.slice.call(x.querySelectorAll(s))); }); return r; };
   var led = document.getElementById('mkLed'), scan = document.getElementById('mkScan'), bar = document.getElementById('mkBar');
   var pulse = document.getElementById('mkPulse'), halo = document.getElementById('mkHalo');
+  var faceIco = document.getElementById('mkFaceIco'), faceLine = document.getElementById('mkFaceLine'), beam = document.getElementById('mkBeam');
+  var FINGER = led.innerHTML;
+  var WAVES = '<rect x="-7" y="-4.5" width="8" height="9" rx="1.5"/><path d="M3 -3 Q5.5 0 3 3"/><path d="M5.5 -5.5 Q9.5 0 5.5 5.5"/>';
+  var modes = [
+    { key: 'face', hint: 'Mira al lector', cap: 'Reconocimiento facial' },
+    { key: 'finger', hint: 'Coloca tu huella', cap: 'Huella' },
+    { key: 'card', hint: 'Acerca tu tarjeta', cap: 'Tarjeta' }
+  ];
   var cap = document.querySelector('[data-mk-capstate]');
   var counts = all('[data-mk-count]').concat([document.querySelector('[data-mk-count2]')]);
   var eyes = all('[data-mk-masc] [data-eye]');
@@ -759,20 +789,34 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   function anim(el, frames, opts) { return el.animate ? el.animate(frames, opts).finished.catch(function () {}) : Promise.resolve(); }
 
   async function cycle() {
+    var m = modes[idx % modes.length];
     var p = people[idx % people.length]; shirt(shirts[idx % shirts.length]); idx++;
     face(false);
-    await setText('idle', '¡Bienvenido!', 'Coloca tu huella', 'Listo');
-    led.setAttribute('stroke', '#6F7468'); bar.setAttribute('fill', '#3A3A37'); if (cap) cap.textContent = 'En vivo';
+    await setText('idle', '¡Bienvenido!', m.hint, 'Listo');
+    led.innerHTML = m.key === 'card' ? WAVES : FINGER;
+    led.setAttribute('stroke', '#6F7468'); bar.setAttribute('fill', '#3A3A37'); faceIco.setAttribute('stroke', '#6F7468'); if (cap) cap.textContent = m.cap;
     // walk up to the arm
-    layer(false); pose.sc = .84; pose.op = 0; pose.step = 0; pose.reach = 0; draw();
+    layer(false); pose.sc = .84; pose.op = 0; pose.step = 0; pose.reach = 0; pose.look = 0; pose.card = m.key === 'card' ? 1 : 0; draw();
     await walk(1300, 1, 1, 4);
     pose.step = 0; draw();
     await wait(200);
-    await tween(420, function (e) { pose.reach = e; draw(); });
-    led.setAttribute('stroke', '#C9D1BC');
-    await anim(scan, [{ opacity: .9, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(1.9)' }], { duration: 650, easing: 'cubic-bezier(.23,1,.32,1)' });
-    pulse.setAttribute('opacity', '1');
-    tween(380, function (e) { pose.reach = 1 - e; draw(); });
+    if (m.key === 'face') {
+      // just turns to look at the reader above the turnstile
+      await tween(450, function (e) { pose.look = e; draw(); });
+      var fy = FLOOR + (pose.sc - 1) * 46, hx = pose.x - 5, hy = fy - 334 * pose.sc;
+      beam.setAttribute('d', 'M172 120 L' + (hx - 18) + ' ' + (hy - 20) + ' L' + (hx - 18) + ' ' + (hy + 20) + ' L172 152 Z');
+      faceIco.setAttribute('stroke', '#C9D1BC');
+      anim(beam, [{ opacity: 0 }, { opacity: .22 }, { opacity: 0 }], { duration: 900, easing: 'ease-in-out' });
+      await anim(faceLine, [{ opacity: .9, transform: 'translateY(0)' }, { opacity: .9, transform: 'translateY(34px)' }, { opacity: 0, transform: 'translateY(0)' }], { duration: 900, easing: 'ease-in-out' });
+      pulse.setAttribute('opacity', '1');
+      tween(380, function (e) { pose.look = 1 - e; draw(); });
+    } else {
+      await tween(420, function (e) { pose.reach = e; draw(); });
+      led.setAttribute('stroke', '#C9D1BC');
+      await anim(scan, [{ opacity: .9, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(1.9)' }], { duration: 650, easing: 'cubic-bezier(.23,1,.32,1)' });
+      pulse.setAttribute('opacity', '1');
+      tween(380, function (e) { pose.reach = 1 - e; draw(); });
+    }
     await anim(pulse, [{ strokeDashoffset: 26 }, { strokeDashoffset: -330 }], { duration: 560, easing: 'cubic-bezier(.77,0,.175,1)' });
     pulse.setAttribute('opacity', '0');
     minute = Math.min(59, minute + 1 + (idx % 2));
@@ -780,7 +824,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
     if (p[3]) {
       face(true);
       await setText('ok', '¡Hola, ' + p[0] + '!', p[1], flame + 'Racha de ' + p[2]);
-      led.setAttribute('stroke', '#9AA58A'); bar.setAttribute('fill', '#9AA58A'); if (cap) cap.textContent = 'Acceso permitido';
+      led.setAttribute('stroke', '#9AA58A'); bar.setAttribute('fill', '#9AA58A'); if (m.key === 'face') faceIco.setAttribute('stroke', '#9AA58A'); if (cap) cap.textContent = 'Acceso permitido';
       anim(halo, [{ opacity: 0 }, { opacity: .8 }, { opacity: 0 }], { duration: 1400, easing: 'ease' });
       total++; counts.forEach(function (c) { if (c) c.textContent = total; });
       await wait(200);
@@ -798,7 +842,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
       await wait(900);
     } else {
       await setText('no', 'Hola, ' + p[0], p[1], 'Pasa a recepción');
-      led.setAttribute('stroke', '#B8826A'); bar.setAttribute('fill', '#B8826A'); if (cap) cap.textContent = 'Membresía vencida';
+      led.setAttribute('stroke', '#B8826A'); bar.setAttribute('fill', '#B8826A'); if (m.key === 'face') faceIco.setAttribute('stroke', '#B8826A'); if (cap) cap.textContent = 'Membresía vencida';
       await turn(angle, angle + 6, 120); await turn(angle + 6, angle - 4, 140); await turn(angle - 4, angle, 160);
       await wait(1100);
       // steps back toward reception
