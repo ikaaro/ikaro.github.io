@@ -1,0 +1,136 @@
+{%- comment -%}
+  Carrusel de reseñas reales de Judge.me (shop.metafields.judgeme.reviews_grid).
+  Si no hay reseñas, la sección no se muestra. Con ?mk_demo=1 en la URL se ven tarjetas de ejemplo (solo para revisar el diseño).
+{%- endcomment -%}
+{%- render 'mekka-base' -%}
+{%- assign jm = shop.metafields.judgeme -%}
+{%- assign link = section.settings.link | default: '/products/software-mekka-fitness-control#resenas' -%}
+<style>
+  #mkr-{{ section.id }}[hidden]{display:none!important}
+  #mkr-{{ section.id }} .mkr-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+  #mkr-{{ section.id }} .mkr-score{display:flex;align-items:center;gap:14px;color:#fff}
+  #mkr-{{ section.id }} .mkr-score b{font-family:var(--mk-f-title);font-weight:500;font-size:44px;letter-spacing:-.03em;line-height:1}
+  #mkr-{{ section.id }} .mkr-score small{display:block;font-size:14px;color:var(--mk-muted)}
+  #mkr-{{ section.id }} .mkr-stars{display:inline-flex;gap:3px;flex-direction:row}
+  #mkr-{{ section.id }} .mkr-score .mkr-stars svg{width:22px;height:22px}
+  #mkr-{{ section.id }} .mkr-stars svg{width:18px;height:18px}
+  #mkr-{{ section.id }} .mkr-vp{position:relative;overflow:hidden;margin:0 calc(-1 * var(--mk-gutter, 24px));padding:8px 0 18px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);touch-action:pan-y;cursor:grab}
+  #mkr-{{ section.id }} .mkr-track{display:flex;gap:16px;width:max-content;will-change:transform;padding:0 24px}
+  #mkr-{{ section.id }} .mkr-card{flex:none;width:min(78vw,360px);border-radius:24px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:14px;transition:transform 300ms cubic-bezier(.2,.8,.2,1),background-color 300ms ease;user-select:none}
+  #mkr-{{ section.id }} .mkr-card p{margin:0;color:#ececec;font-size:16px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+  #mkr-{{ section.id }} .mkr-card h4{margin:0;color:#fff;font-family:var(--mk-f-title);font-weight:500;font-size:19px;letter-spacing:-.01em}
+  #mkr-{{ section.id }} .mkr-who{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}
+  #mkr-{{ section.id }} .mkr-av{width:40px;height:40px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);color:#fff;font-weight:600}
+  #mkr-{{ section.id }} .mkr-who b{display:block;color:#fff;font-size:15px;font-weight:600}
+  #mkr-{{ section.id }} .mkr-who small{color:var(--mk-muted);font-size:13px}
+  #mkr-{{ section.id }} .mkr-ver{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:#c9d2bb}
+  #mkr-{{ section.id }} .mkr-demo{font-size:12px;color:var(--mk-muted);margin-top:4px}
+  #mkr-{{ section.id }} .mkr-foot{display:flex;justify-content:center;margin-top:6px}
+  #mkr-{{ section.id }} .mkr-vp.is-static{-webkit-mask-image:none;mask-image:none;cursor:default;margin:0;overflow:visible}
+  #mkr-{{ section.id }} .mkr-vp.is-static .mkr-track{width:auto;padding:0;flex-wrap:wrap}
+  #mkr-{{ section.id }} .mkr-vp.is-static .mkr-card{width:min(100%,420px)}
+  @media (hover:hover) and (pointer:fine){#mkr-{{ section.id }} .mkr-card:hover{transform:translateY(-6px);background-color:rgba(255,255,255,.1)}}
+</style>
+
+<div class="mk mk-pg" style="overflow-x:clip">
+  <div class="mk-wrap">
+    <span id="opiniones" style="position:relative;top:-80px"></span>
+    <section class="mk-sec mk-sec--s" id="mkr-{{ section.id }}" aria-labelledby="mkr-h-{{ section.id }}" hidden>
+      <div class="mkr-head">
+        <div>
+          <span class="mk-label">Opiniones reales · Judge.me</span>
+          <h2 class="mk-h2" id="mkr-h-{{ section.id }}">{{ section.settings.title }}</h2>
+        </div>
+        <div class="mkr-score"><b data-mkr-avg>{{ jm.all_reviews_rating | default: '0' | plus: 0 | round: 1 }}</b><span><span class="mkr-stars" data-mkr-avgstars></span>{%- assign jmn = jm.all_reviews_count | default: 0 | plus: 0 -%}<small data-mkr-count>{{ jmn }} {% if jmn == 1 %}opinión{% else %}opiniones{% endif %}</small></span></div>
+      </div>
+      <div class="mkr-vp" data-mkr-vp><div class="mkr-track" data-mkr-track></div></div>
+      <div class="mkr-demo" data-mkr-demo hidden>Vista de ejemplo para revisar el diseño. En tu sitio solo salen opiniones reales.</div>
+      <div class="mkr-foot"><a class="mk-btn mk-btn--glass" href="{{ link }}">¿Ya usas Mekka? Deja tu opinión <svg class="mk-i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    </section>
+  </div>
+</div>
+
+<script type="application/json" data-mkr-json="{{ section.id }}">{{ jm.reviews_grid.value | json }}</script>
+<script>
+(function () {
+  var root = document.getElementById('mkr-{{ section.id }}');
+  if (!root) return;
+  var data = null;
+  try {
+    data = JSON.parse(document.querySelector('[data-mkr-json="{{ section.id }}"]').textContent || 'null');
+    if (typeof data === 'string') data = JSON.parse(data);
+  } catch (e) { data = null; }
+  var reviews = (data && data.all_reviews && data.all_reviews.reviews) || [];
+  var demo = /[?&]mk_demo=1/.test(location.search);
+  if (!reviews.length && demo) {
+    reviews = [
+      { rating: 5, title: 'Ya no persigo pagos', body: 'Desde que activamos el cobro automático la recepción ya no anda cobrando socio por socio.', reviewer_name: 'Ejemplo A', verified: true },
+      { rating: 5, title: 'El facial es muy rápido', body: 'En horas pico la fila avanza sola. Nadie presta su tarjeta.', reviewer_name: 'Ejemplo B', verified: true },
+      { rating: 4, title: 'Buen soporte', body: 'Nos ayudaron por chat a configurar las membresías el mismo día.', reviewer_name: 'Ejemplo C' },
+      { rating: 5, title: 'Pago único', body: 'Lo que más nos convenció fue no pagar mensualidad por el sistema.', reviewer_name: 'Ejemplo D', verified: true }
+    ];
+    root.querySelector('[data-mkr-demo]').hidden = false;
+    root.querySelector('[data-mkr-avg]').textContent = '4.8';
+    root.querySelector('[data-mkr-count]').textContent = '4 opiniones (ejemplo)';
+  }
+  if (!reviews.length) return;
+  root.hidden = false;
+
+  var star = function (on) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.75 5.6 6.15.9-4.45 4.33 1.05 6.12L12 16.85l-5.5 2.9 1.05-6.12L3.1 9.3l6.15-.9z" fill="' + (on ? '#F5F5F5' : 'none') + '" stroke="#F5F5F5" stroke-width="1.3" stroke-linejoin="round"/></svg>'; };
+  var stars = function (n) { var s = ''; for (var i = 1; i <= 5; i++) s += star(i <= Math.round(n)); return '<span class="mkr-stars" role="img" aria-label="' + n + ' de 5 estrellas">' + s + '</span>'; };
+  var esc = function (s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; };
+  var strip = function (s) { var d = document.createElement('div'); d.innerHTML = s || ''; return d.textContent || ''; };
+  var avg = parseFloat(root.querySelector('[data-mkr-avg]').textContent) || 5;
+  root.querySelector('[data-mkr-avgstars]').outerHTML = stars(avg);
+
+  var track = root.querySelector('[data-mkr-track]');
+  var vp = root.querySelector('[data-mkr-vp]');
+  var card = function (r) {
+    var name = r.reviewer_name || (r.reviewer && r.reviewer.name) || r.author || r.name || 'Cliente';
+    var body = strip(r.body_html || r.body || '');
+    var ver = r.verified || r.verified_buyer || r.verified_status === 'buyer';
+    return '<article class="mkr-card mk-glass">' + stars(r.rating || 5) +
+      (r.title ? '<h4>' + esc(r.title) + '</h4>' : '') + '<p>' + esc(body) + '</p>' +
+      '<div class="mkr-who"><span class="mkr-av">' + esc(name.trim().charAt(0).toUpperCase()) + '</span><span><b>' + esc(name) + '</b>' +
+      (ver ? '<span class="mkr-ver">✓ Compra verificada</span>' : (r.product_title ? '<small>' + esc(r.product_title) + '</small>' : '')) + '</span></div></article>';
+  };
+  var html = reviews.map(card).join('');
+  // Repeat so the loop is seamless even with few reviews.
+  var few = reviews.length < 4;
+  var reps = few ? 1 : Math.max(2, Math.ceil(8 / reviews.length) * 2);
+  var all = ''; for (var i = 0; i < reps; i++) all += html;
+  track.innerHTML = all;
+  if (few) { vp.classList.add('is-static'); return; }
+  track.querySelectorAll('.mkr-card').forEach(function (c, i) { if (i >= reviews.length) c.setAttribute('aria-hidden', 'true'); });
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var x = 0, half = 0, last = 0, speed = 38, paused = false, dragging = false, startX = 0, startPos = 0, visible = true;
+  var measure = function () { half = track.scrollWidth / 2; };
+  measure(); window.addEventListener('resize', measure);
+  var wrap = function () { if (half > 0) { while (x <= -half) x += half; while (x > 0) x -= half; } };
+  var frame = function (t) {
+    if (!last) last = t; var dt = Math.min(.05, (t - last) / 1000); last = t;
+    if (!paused && !dragging && visible && !reduce) { x -= speed * dt; wrap(); }
+    track.style.transform = 'translate3d(' + x + 'px,0,0)';
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(vp);
+  vp.addEventListener('mouseenter', function () { paused = true; });
+  vp.addEventListener('mouseleave', function () { paused = false; });
+  vp.addEventListener('pointerdown', function (e) { dragging = true; startX = e.clientX; startPos = x; vp.setPointerCapture(e.pointerId); vp.style.cursor = 'grabbing'; });
+  vp.addEventListener('pointermove', function (e) { if (!dragging) return; x = startPos + (e.clientX - startX); wrap(); });
+  var end = function () { dragging = false; vp.style.cursor = ''; };
+  vp.addEventListener('pointerup', end); vp.addEventListener('pointercancel', end);
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Mekka reseñas",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Título", "default": "Lo que dicen los gimnasios" },
+    { "type": "text", "id": "link", "label": "Link para dejar opinión", "default": "/products/software-mekka-fitness-control#resenas" }
+  ]
+}
+{% endschema %}
