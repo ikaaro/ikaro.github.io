@@ -92,7 +92,7 @@
   };
   var html = reviews.map(card).join('');
   // Repeat so the loop is seamless even with few reviews.
-  var few = reviews.length < 4;
+  var few = reviews.length < 2;
   var reps = few ? 1 : Math.max(2, Math.ceil(8 / reviews.length) * 2);
   var all = ''; for (var i = 0; i < reps; i++) all += html;
   track.innerHTML = all;
