@@ -143,9 +143,15 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 .mk-scene__cap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px 2px}
 .mk-scene__cap span:last-child{color:var(--mk-sage)}
 .mk-scene .mk-scr--card{display:none}
+.mk-scene__txt{display:none}
 @media (max-width:640px){
   .mk-scene{padding:12px;border-radius:var(--mk-r-lg)}
   .mk-scene .mk-scene__cap{display:none}
+  .mk-scene{padding-bottom:104px}
+  .mk-scene__txt{display:block;position:absolute;left:0;right:0;bottom:0;padding:56px 18px 18px;border-radius:0 0 var(--mk-r-lg) var(--mk-r-lg);background:linear-gradient(to top,rgba(5,5,5,.97) 0%,rgba(5,5,5,.9) 55%,rgba(5,5,5,0) 100%);pointer-events:none}
+  .mk-scene__txt p{margin:0;font-size:17px;line-height:1.5;color:#cfcfcf}
+  .mk-scene__txt b{color:#fff;font-weight:600}
+  .mk-hero__copy > p{display:none}
 }
 .mk-scr{width:100%;height:100%;display:flex;flex-direction:column;gap:8px;padding:12px 14px 10px;font-family:var(--mk-f-text);color:#EDEDE8;background:#000}
 .mk-scr__top{display:flex;align-items:center;justify-content:space-between}
@@ -495,6 +501,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
             </div>
             <div class="mk-scr__foot"><span>Hoy <b class="mk-num" data-mk-count>63</b></span><span class="mk-num" data-mk-time>10:30</span></div>
           </div>
+          <div class="mk-scene__txt"><p><b>Conecta tu torniquete con tu recepción.</b> Solo entra quien está al corriente, sin mensualidades.</p></div>
           <figcaption class="mk-scene__cap mk-label"><span>Torniquete de media altura · recepción</span><span data-mk-capstate>En vivo</span></figcaption>
         </div>
       </figure>
