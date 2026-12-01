@@ -6,7 +6,7 @@
 {%- if msi and msi > 0 -%}
   {%- assign mes = msi | divided_by: 12.0 | ceil -%}
   {%- assign ahorro = msi | times: 100 | minus: p.price | divided_by: 100 -%}
-  {%- capture msg -%}Hola, quiero el {{ p.title }} a 12 meses sin intereses.{%- endcapture -%}
+  {%- capture msg -%}Hola, quiero saber si el {{ p.title }} está disponible a 12 meses sin intereses.{%- endcapture -%}
   <style>
     .mk-msi{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:15px;color:#E6E6E6;line-height:1.4}
     .mk-msi .mk-msi-t,.mk-msi strong{font-family:var(--mk-f-body,inherit)!important;font-size:inherit!important;letter-spacing:0!important;line-height:1.4!important;display:inline!important}
@@ -19,8 +19,8 @@
   <div class="mk-msi{% if size == 's' %} mk-msi--s{% endif %}">
     <span class="mk-msi-t">o <strong>12 meses sin intereses</strong> de <strong>{{ mes | times: 100 | money_without_trailing_zeros }}</strong> al mes</span>
     {%- unless size == 's' -%}
-      <a href="https://wa.me/{{ wa | default: '525533416240' }}?text={{ msg | url_encode }}" target="_blank" rel="noopener"><svg class="mk-i" aria-hidden="true"><use href="#i-wa"/></svg>Pídelo por WhatsApp</a>
-      <small>A meses el total es {{ msi | times: 100 | money_without_trailing_zeros }}. De contado ahorras {{ ahorro | times: 100 | money_without_trailing_zeros }}.</small>
+      <a href="https://wa.me/{{ wa | default: '525533416240' }}?text={{ msg | url_encode }}" target="_blank" rel="noopener"><svg class="mk-i" aria-hidden="true"><use href="#i-wa"/></svg>Pregunta por meses sin intereses</a>
+      <small>Los meses sin intereses se aplican por WhatsApp con un link seguro de Mercado Pago. Total a meses: {{ msi | times: 100 | money_without_trailing_zeros }}.</small>
     {%- endunless -%}
   </div>
 {%- endif -%}
