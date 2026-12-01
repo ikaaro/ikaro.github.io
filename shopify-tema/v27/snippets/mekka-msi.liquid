@@ -1,0 +1,25 @@
+{%- comment -%}
+  Línea de meses sin intereses. Usa el metafield custom.precio_msi (total a 12 MSI).
+  Params: p (producto), wa (número), size ('s' para tarjetas)
+{%- endcomment -%}
+{%- assign msi = p.metafields.custom.precio_msi.value -%}
+{%- if msi and msi > 0 -%}
+  {%- assign mes = msi | divided_by: 12.0 | ceil -%}
+  {%- assign ahorro = msi | times: 100 | minus: p.price | divided_by: 100 -%}
+  {%- capture msg -%}Hola, quiero el {{ p.title }} a 12 meses sin intereses.{%- endcapture -%}
+  <style>
+    .mk-msi{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:15px;color:#E6E6E6;line-height:1.4}
+    .mk-msi b{color:#fff;font-weight:700}
+    .mk-msi a{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+    .mk-msi a svg{width:16px;height:16px}
+    .mk-msi small{width:100%;font-size:13px;color:var(--mk-muted)}
+    .mk-msi--s{font-size:14px}
+  </style>
+  <div class="mk-msi{% if size == 's' %} mk-msi--s{% endif %}">
+    <span>o <b>12 meses sin intereses</b> de <b>${{ mes | money_without_currency | remove: '.00' }}</b> al mes</span>
+    {%- unless size == 's' -%}
+      <a href="https://wa.me/{{ wa | default: '525533416240' }}?text={{ msg | url_encode }}" target="_blank" rel="noopener"><svg class="mk-i" aria-hidden="true"><use href="#i-wa"/></svg>Pídelo por WhatsApp</a>
+      <small>A meses el total es {{ msi | times: 100 | money_without_trailing_zeros }}. De contado ahorras {{ ahorro | times: 100 | money_without_trailing_zeros }}.</small>
+    {%- endunless -%}
+  </div>
+{%- endif -%}
