@@ -1,0 +1,95 @@
+{
+  "sections": {
+    "main": {
+      "type": "mekka-torniquete",
+      "blocks": {
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "q": "¿Cuánto cuesta un torniquete para gimnasio con software?",
+            "a": "Los kits de torniquete para gimnasio con software van de $25,900 a $56,900 MXN con IVA incluido, todo en un solo pago, y también los puedes pagar a 12 meses sin intereses. Si ya tienes torniquete, la licencia de Mekka Fitness Control cuesta $5,400 MXN (hoy $4,500 por precio de lanzamiento)."
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "q": "¿Tengo que pagar mensualidad?",
+            "a": "No. Pagas una vez y el software es tuyo de por vida, con soporte por chat de por vida."
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "q": "¿Qué es mejor, lector facial o de huella?",
+            "a": "El facial es más rápido y no se toca, ideal para horas pico; el nuestro también lee huella y tarjeta RFID. El de huella es más económico. Con los dos, un socio no puede prestarle su acceso a otro."
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "q": "¿Instalan el torniquete en mi gimnasio?",
+            "a": "Sí. Los kits incluyen la instalación en CDMX y Estado de México. En el resto del país enviamos el equipo e instalamos el software de forma remota."
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "q": "¿Qué pasa si un socio no ha pagado?",
+            "a": "El torniquete no abre y en pantalla ves que tiene su pago pendiente."
+          }
+        },
+        "faq_6": {
+          "type": "faq",
+          "settings": {
+            "q": "¿Cuántos socios puedo registrar?",
+            "a": "Los que quieras: el software no tiene límite de socios."
+          }
+        },
+        "faq_7": {
+          "type": "faq",
+          "settings": {
+            "q": "¿Qué necesito para instalar el software?",
+            "a": "Una computadora con Windows. Si no tienes, vendemos computadora reacondicionada con dos monitores y cajón de dinero."
+          }
+        },
+        "faq_8": {
+          "type": "faq",
+          "settings": {
+            "q": "¿Tiene garantía?",
+            "a": "Sí, 1 año de garantía y asistencia técnica remota de por vida."
+          }
+        },
+        "faq_9": {
+          "type": "faq",
+          "settings": {
+            "q": "¿Puedo comprar refacciones o solo el lector?",
+            "a": "Sí, vendemos torniquetes y lectores por separado como refacciones."
+          }
+        },
+        "faq_10": {
+          "type": "faq",
+          "settings": {
+            "q": "¿Cómo pago?",
+            "a": "Con Mercado Pago, desde la tienda en mekkacontrol.com o por WhatsApp."
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6",
+        "faq_7",
+        "faq_8",
+        "faq_9",
+        "faq_10"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
