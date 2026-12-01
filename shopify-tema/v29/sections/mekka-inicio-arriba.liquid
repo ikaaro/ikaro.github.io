@@ -116,9 +116,6 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 .mk-hero__copy > p{font-size:var(--mk-t-lead);line-height:1.6;color:var(--mk-muted);max-width:46ch}
 .mk-hero__copy > p b{color:var(--mk-white);font-weight:600}
 .mk-hero__acts{display:flex;flex-wrap:wrap;gap:12px}
-.mk-rate{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);font-size:14px;color:#d8d8d8;text-decoration:none}
-.mk-rate__s{color:#F5C84B;letter-spacing:1px;font-size:15px}
-.mk-rate b{color:#fff;font-weight:700}
 
 .mk-stats{display:flex;flex-wrap:wrap;gap:12px 36px;padding-top:6px}
 .mk-stats div{display:flex;flex-direction:column;gap:4px}
@@ -136,7 +133,6 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   .mk-hero__stage{order:3}
   .mk-hero__copy > p{order:5}
   .mk-hero__acts{order:6}
-  .mk-rate{order:4;margin:-8px 0 0;align-self:center}
   .mk-stats{order:7}
 }
 @media (max-width:560px){.mk-hero__acts .mk-btn{flex:1 1 auto}.mk-stats b{font-size:24px}}
@@ -372,11 +368,6 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
           <a class="mk-btn" href="#paquete">Arma tu paquete <svg class="mk-i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a class="mk-btn mk-btn--glass" href="#precio">Ver el precio</a>
         </div>
-        {%- assign jm_n = shop.metafields.judgeme.all_reviews_count.value | default: shop.metafields.judgeme.all_reviews_count | plus: 0 -%}
-        {%- if jm_n > 0 -%}
-          {%- assign jm_r = shop.metafields.judgeme.all_reviews_rating.value | default: shop.metafields.judgeme.all_reviews_rating | plus: 0 | round: 1 -%}
-          <a class="mk-rate" href="#opiniones" data-in style="--d:3"><span class="mk-rate__s" aria-hidden="true">★★★★★</span><b>{{ jm_r }}</b><span>· {{ jm_n }} {% if jm_n == 1 %}opinión real{% else %}opiniones reales{% endif %}</span></a>
-        {%- endif -%}
         <dl class="mk-stats" data-in style="--d:4">
           <div><dt class="mk-label">Pago único</dt><dd><b class="mk-num">$5,400</b></dd></div>
           <div><dt class="mk-label">Socios</dt><dd><b>Ilimitados</b></dd></div>
@@ -509,6 +500,8 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
       </figure>
     </div>
   </section>
+
+  {%- render 'mekka-resenas' -%}
 
   <section class="mk-sec mk-wrap" id="recepcion" aria-labelledby="mk-photo-h">
     <figure class="mk-photo mk-ph" data-rise>
