@@ -138,17 +138,17 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (max-width:560px){.mk-hero__acts .mk-btn{flex:1 1 auto}.mk-stats b{font-size:24px}}
 
 /* ===== the access scene ===== */
-.mk-scene{position:relative;border-radius:var(--mk-r-xl);padding:18px;overflow:hidden}
+.mk-scene{position:relative;padding:18px 0;overflow:hidden;background:none;border:0;box-shadow:none}
 .mk-scene svg.mk-art{display:block;width:100%;height:auto}
 .mk-scene__cap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px 2px}
 .mk-scene__cap span:last-child{color:var(--mk-sage)}
 .mk-scene .mk-scr--card{display:none}
 .mk-scene__txt{display:none}
 @media (max-width:640px){
-  .mk-scene{padding:12px;border-radius:var(--mk-r-lg)}
+  .mk-scene{padding:0}
   .mk-scene .mk-scene__cap{display:none}
-  .mk-scene{padding-bottom:104px}
-  .mk-scene__txt{display:block;position:absolute;left:0;right:0;bottom:0;padding:56px 18px 18px;border-radius:0 0 var(--mk-r-lg) var(--mk-r-lg);background:linear-gradient(to top,rgba(5,5,5,.97) 0%,rgba(5,5,5,.9) 55%,rgba(5,5,5,0) 100%);pointer-events:none}
+  .mk-scene{padding-bottom:84px}
+  .mk-scene__txt{display:block;position:absolute;left:0;right:0;bottom:0;padding:48px 0 4px;background:linear-gradient(to top,rgba(7,7,7,.96) 0%,rgba(7,7,7,.85) 55%,rgba(7,7,7,0) 100%);pointer-events:none}
   .mk-scene__txt p{margin:0;font-size:17px;line-height:1.5;color:#cfcfcf}
   .mk-scene__txt b{color:#fff;font-weight:600}
   .mk-hero__copy > p{display:none}
@@ -382,7 +382,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
       </div>
 
       <figure class="mk-hero__stage" data-in style="--d:2">
-        <div class="mk-scene mk-glass" data-ui role="img" aria-label="Animación: los socios llegan al torniquete y se identifican por turnos con reconocimiento facial, huella o tarjeta; la computadora de recepción los reconoce, la mascota de Mekka le guiña y el torniquete gira para dejarlo pasar. Si la membresía está vencida, el torniquete no gira.">
+        <div class="mk-scene" data-ui role="img" aria-label="Animación: los socios llegan al torniquete y se identifican por turnos con reconocimiento facial, huella o tarjeta; la computadora de recepción los reconoce, la mascota de Mekka le guiña y el torniquete gira para dejarlo pasar. Si la membresía está vencida, el torniquete no gira.">
           <svg class="mk-art" viewBox="0 0 640 470" aria-hidden="true" focusable="false">
             <defs>
               <linearGradient id="mkCol" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7F817C"/><stop offset=".08" stop-color="#DCDDD8"/><stop offset=".25" stop-color="#C0C2BC"/><stop offset=".65" stop-color="#AFB1AB"/><stop offset=".92" stop-color="#CDCEC9"/><stop offset="1" stop-color="#777974"/></linearGradient>
