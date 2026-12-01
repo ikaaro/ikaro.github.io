@@ -94,7 +94,8 @@
                 <div class="mkc-price">
                   <b>{{ x.price | money_without_trailing_zeros }}</b>
                   {%- if x.compare_at_price > x.price -%}<s>{{ x.compare_at_price | money_without_trailing_zeros }}</s>{%- endif -%}
-                                    {%- render 'mekka-msi', p: x, size: 's' -%}
+                  <small>Pago único. Sin mensualidades.</small>
+                  {%- render 'mekka-msi', p: x, size: 's' -%}
                 </div>
                 <span class="mk-btn">Ver paquete <svg class="mk-i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
               </div>
