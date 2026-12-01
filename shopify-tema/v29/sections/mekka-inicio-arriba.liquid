@@ -849,11 +849,11 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
     var card = stage && stage.querySelector('[data-mk-fit]'), art = stage && stage.querySelector('svg.mk-art');
     if (!card || !art) return;
     function fit() {
-      var a = art.getBoundingClientRect(), r = stage.getBoundingClientRect(), k = a.width / 640;
-      card.style.transform = 'translate(' + (a.left - r.left + 352 * k).toFixed(2) + 'px,' + (a.top - r.top + 62 * k).toFixed(2) + 'px) scale(' + k.toFixed(4) + ')';
+      var k = art.clientWidth / 640 || art.getBoundingClientRect().width / 640, a = art.getBoundingClientRect(), r = stage.getBoundingClientRect(), z = (r.width / stage.offsetWidth) || 1;
+      card.style.transform = 'translate(' + ((a.left - r.left) / z + 352 * k).toFixed(2) + 'px,' + ((a.top - r.top) / z + 62 * k).toFixed(2) + 'px) scale(' + k.toFixed(4) + ')';
       card.classList.add('is-fit');
     }
-    fit();
+    fit(); window.addEventListener('load', fit); setTimeout(fit, 1600);
     if ('ResizeObserver' in window) new ResizeObserver(fit).observe(art); else window.addEventListener('resize', fit);
   })();
   if (reduce) {
