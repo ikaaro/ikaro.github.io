@@ -22,7 +22,9 @@
   #mkp-{{ section.id }} .mkp-thumbs button[aria-current="true"]{box-shadow:inset 0 0 0 2px var(--mk-sage);opacity:1}
   #mkp-{{ section.id }} .mkp-thumbs img{width:100%;height:100%;object-fit:contain}
   #mkp-{{ section.id }} .mkp-info{display:flex;flex-direction:column;gap:22px}
-  #mkp-{{ section.id }} .mkp-info h1{font-family:var(--mk-f-title);font-size:clamp(34px,4.2vw,58px);line-height:1.04;font-weight:500;letter-spacing:-.03em;color:#fff;text-wrap:balance}
+  #mkp-{{ section.id }} .mkp-info h1{font-family:var(--mk-f-title);font-size:clamp(34px,4.2vw,58px);line-height:1.02;font-weight:700;letter-spacing:-.04em;color:#fff;text-wrap:balance;margin:0}
+  #mkp-{{ section.id }} .mkp-head{display:flex;flex-direction:column;gap:6px}
+  #mkp-{{ section.id }} .mkp-sub{margin:0;font-size:15px;line-height:1.4;color:#8f8f8f}
   #mkp-{{ section.id }} .mkp-stars{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--mk-muted)}
   #mkp-{{ section.id }} .mkp-stars i{display:inline-block;width:92px;height:16px;background:linear-gradient(90deg,var(--mk-sage) var(--r),rgba(255,255,255,.18) var(--r));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 16'%3E%3Cg fill='%23000'%3E%3Cpath id='s' d='M8 0l2.4 5 5.6.6-4.2 3.8 1.2 5.6L8 12.2 3 15l1.2-5.6L0 5.6 5.6 5z'/%3E%3Cuse href='%23s' x='19'/%3E%3Cuse href='%23s' x='38'/%3E%3Cuse href='%23s' x='57'/%3E%3Cuse href='%23s' x='76'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 16'%3E%3Cg fill='%23000'%3E%3Cpath id='s' d='M8 0l2.4 5 5.6.6-4.2 3.8 1.2 5.6L8 12.2 3 15l1.2-5.6L0 5.6 5.6 5z'/%3E%3Cuse href='%23s' x='19'/%3E%3Cuse href='%23s' x='38'/%3E%3Cuse href='%23s' x='57'/%3E%3Cuse href='%23s' x='76'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
   #mkp-{{ section.id }} .mkp-stars a{color:var(--mk-text);text-decoration:underline;text-underline-offset:3px}
@@ -101,7 +103,8 @@
     #mkp-{{ section.id }} .mkp-gal{gap:8px}
     #mkp-{{ section.id }} .mkp-info{gap:14px}
     #mkp-{{ section.id }} .mkp-info .mk-crumb{display:none}
-    #mkp-{{ section.id }} .mkp-info h1{font-size:32px}
+    #mkp-{{ section.id }} .mkp-info h1{font-size:34px}
+    #mkp-{{ section.id }} .mkp-sub{font-size:14px}
     #mkp-{{ section.id }} .mkp-price strong{font-size:36px}
     #mkp-{{ section.id }} .mkp-once{margin-top:-8px;font-size:14px}
     .mkp-bar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 18px;border-radius:999px;background:linear-gradient(135deg,rgba(28,28,28,.92),rgba(12,12,12,.9));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transition:transform 260ms cubic-bezier(.2,.8,.2,1),opacity 200ms ease}
@@ -145,7 +148,10 @@
 
       <div class="mkp-info">
         <nav class="mk-crumb mk-label" aria-label="Ruta"><a href="{{ routes.root_url }}">Inicio</a><span aria-hidden="true">/</span><a href="{{ routes.all_products_collection_url }}">Productos</a></nav>
-        <h1>{{ p.title }}</h1>
+        <div class="mkp-head">
+          <h1>{{ p.title }}</h1>
+          {%- if p.metafields.custom.subtitulo != blank -%}<p class="mkp-sub">{{ p.metafields.custom.subtitulo }}</p>{%- endif -%}
+        </div>
         {%- if rating_count > 0 -%}
           {%- assign pct = rating.rating | divided_by: rating.scale_max | times: 100 -%}
           <a class="mkp-stars" href="#resenas"><i style="--r:{{ pct }}%" aria-hidden="true"></i><span>{{ rating.rating | round: 1 }} · {{ rating_count }} {% if rating_count == 1 %}reseña{% else %}reseñas{% endif %}</span></a>
