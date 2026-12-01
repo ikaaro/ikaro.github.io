@@ -139,7 +139,7 @@
               <div class="b">
                 <h3>{{ p.title }}</h3>
                 {%- if items.size > 1 -%}<ul class="mkt-inc">{%- for it in items offset: 1 -%}<li>{{ ok }}{{ it | split: '</li>' | first | strip_html | strip }}</li>{%- endfor -%}</ul>{%- endif -%}
-                <div class="mkt-price"><b>{{ p.price | money_without_trailing_zeros }}</b>{%- if p.compare_at_price > p.price -%}<s>{{ p.compare_at_price | money_without_trailing_zeros }}</s>{%- endif -%}<small>MXN · IVA incluido · Pago único, sin mensualidades</small></div>
+                <div class="mkt-price"><b>{{ p.price | money_without_trailing_zeros }}</b>{%- if p.compare_at_price > p.price -%}<s>{{ p.compare_at_price | money_without_trailing_zeros }}</s>{%- endif -%}<small>MXN · IVA incluido</small></div>
                 {%- render 'mekka-msi', p: p, wa: wa -%}
                 <div class="mkt-acts" style="margin-top:0"><a class="mk-btn" href="{{ p.url }}">Comprar {{ arrow }}</a><a class="mk-btn mk-btn--glass" href="{{ wa_url }}" target="_blank" rel="noopener">{{ wasvg }}Preguntar</a></div>
               </div>

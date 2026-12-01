@@ -156,7 +156,6 @@
             <span class="mkp-off">Ahorras {{ v.compare_at_price | minus: v.price | money_without_trailing_zeros }}</span>
           {%- endif -%}
         </div>
-        <p class="mkp-once">Pago único. Sin mensualidades.</p>
         {%- render 'mekka-msi', p: p, wa: wa -%}
 
         {%- if section.settings.short != blank -%}<p class="mkp-short">{{ section.settings.short }}</p>{%- endif -%}
